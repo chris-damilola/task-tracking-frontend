@@ -1,7 +1,6 @@
-const API_URL = (
+const API_URL =
   import.meta.env.VITE_API_URL ||
-  "https://task-tracking-api-production.up.railway.app/api"
-).replace(/\/$/, "");
+  "https://task-tracking-api-production.up.railway.app/api";
 
 export class ApiError extends Error {
   constructor(message, status) {
