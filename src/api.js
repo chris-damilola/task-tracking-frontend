@@ -1,7 +1,7 @@
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(
-  /\/$/,
-  "",
-);
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://task-tracking-api-production.up.railway.app/api"
+).replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -11,7 +11,10 @@ export class ApiError extends Error {
   }
 }
 
-export async function request(path, { token, method = "GET", body, query } = {}) {
+export async function request(
+  path,
+  { token, method = "GET", body, query } = {},
+) {
   const url = new URL(`${API_URL}${path}`);
   if (query) {
     Object.entries(query).forEach(([key, value]) => {
@@ -42,11 +45,17 @@ export async function request(path, { token, method = "GET", body, query } = {})
   try {
     payload = await response.json();
   } catch {
-    throw new ApiError(`The API returned an unreadable response (${response.status}).`, response.status);
+    throw new ApiError(
+      `The API returned an unreadable response (${response.status}).`,
+      response.status,
+    );
   }
 
   if (!response.ok || payload.success === false) {
-    throw new ApiError(payload.message || `Request failed (${response.status}).`, response.status);
+    throw new ApiError(
+      payload.message || `Request failed (${response.status}).`,
+      response.status,
+    );
   }
 
   return payload;
